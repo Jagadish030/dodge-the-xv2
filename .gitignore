@@ -1,0 +1,5 @@
+# Never publish the app signing key
+android/keystore/
+android/build/
+# Built files are attached to GitHub Releases instead
+dist/

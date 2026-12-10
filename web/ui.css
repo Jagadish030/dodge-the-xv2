@@ -1,0 +1,19 @@
+/* Dodge the X design tokens, shared by the start page, TV and phone.
+   Night purple stage, hot-pink X, gold for every "do this" action, player colours red/blue/green/orange.
+   Lilita One for shouts and numbers, Nunito for everything else. */
+:root{
+  --x:#ff4fb8;--gold:#ffc83d;--gold-deep:#b8820a;--ink:#1d1630;--night:#140d26;--plum:#2a1458;--violet:#7b2cff;
+  --ok:#21c46b;--bad:#ff3b5c;--ice:#9fe7ff;
+  --panel:rgba(20,13,38,.78);--panel-2:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);
+  --r-s:12px;--r-m:16px;--r-l:22px;
+  --ease-pop:cubic-bezier(.2,1.5,.4,1);--ease-out:cubic-bezier(.2,.8,.2,1);
+}
+.big{font-family:"Lilita One",Nunito,system-ui,sans-serif;font-weight:400;letter-spacing:.03em}
+.ico{width:1.1em;height:1.1em;vertical-align:-.18em;flex:none}
+/* the X-tile screen wipe used between screens */
+.wipe{position:fixed;inset:-10vh -30vw;z-index:50;pointer-events:none;transform:translateX(-140%) skewX(-12deg);
+  background:repeating-linear-gradient(45deg,#2b7bff 0 3vh,#fff 3vh 6vh);box-shadow:0 0 0 3vh var(--x)}
+.wipe::after{content:"";position:absolute;inset:6vh 22vw;background:var(--night)}
+.wipe.go{animation:wipe .78s var(--ease-out) forwards}
+@keyframes wipe{0%{transform:translateX(-140%) skewX(-12deg)}42%,58%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(140%) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
