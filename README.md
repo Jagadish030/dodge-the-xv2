@@ -13,7 +13,7 @@ Everything for version 2 is in this folder. Your original `dodge-the-x` folder a
 | What | Where |
 |---|---|
 | Website (TV page, phone page, start page) | `web/` and `dist/dodge-the-x-web.zip` |
-| Google TV app | `dist/DodgeTheX-TV.apk` (about 210 KB) |
+| Google TV app | `dist/DodgeTheX-TV.apk` (about 450 KB) |
 | App source and build script | `android/` |
 
 ## 1. Put the website online
@@ -51,17 +51,30 @@ The TV keeps the same code between sessions, so the phone reconnects by itself.
 - TV: set **Picture mode** to **Game**.
 - Put the phone and TV on the same 5 GHz Wi-Fi.
 - Vivo: **Settings → Battery → Chrome → Don't restrict**, so Chrome doesn't slow down the camera.
-- In the phone's last setup step, keep **Cartoon players**. **Live camera** sends video to the TV and adds some delay.
+- In the phone's last setup step, keep **Game players**. **Live camera** sends video to the TV and adds some delay.
 - Press **i** or the **Info** key on the remote (or open `tv.html?debug`) to see frame rate, quality level and phone-to-TV delay.
 
 ## 4. Updating the app later
 Run this in PowerShell:
 ```
-D:\Tv_Phone\dodge-the-x-v2\android\build.ps1 -VersionCode 2 -VersionName "2.1" -Site "https://your-site.netlify.app"
+D:\Tv_Phone\dodge-the-x-v2\android\build.ps1 -VersionCode 6 -VersionName "3.1" -Site "https://your-site.netlify.app"
 ```
 Then send the new APK to the TV again. The `-Site` part is optional.
 
 **Keep `android/keystore/` safe.** Updates must be signed with the same key, or the TV will refuse to install them over the old version. The build tools are in `D:\DevTools` (Java 17 + Android SDK, about 600 MB). Delete that folder whenever you no longer need to rebuild.
+
+## What's new in version 3
+- **Fairer hits:** a hit is checked against the same body you see on the TV, using the moment the camera took the picture. Whole arms, legs, body and head count, with one small allowance for everyone. Two players are told apart by size, direction, shirt colour and position.
+- **5-second setup:** stand, jump, duck and side-step once, so jumps and ducks are measured for each person. It warns you when to step back or when the room is too dark.
+- **Perfect Dodge:** move away at the last moment for slow motion and bonus points.
+- **Rounds that build up:** warm-up, patterns, a surprise in the middle (IRON X, Giant Melon, Mole King, penalty shoot-out and more) and a finale. The boss has three stages and fireballs you can hit back.
+- **How to win:** Classic, Together (shared hearts), Last one standing, and Team relay.
+- **3D arenas and players:** attacks fly in from the distance, players move with your real joints. The TV is speed-tested once; slower TVs keep the classic look. You can choose it on the phone under **Graphics on the TV**.
+- **Replay and winner scene:** the best move and the funniest hit are shown again, then the winners' stage.
+- **Buzz phone:** a second phone can join with **Join as a buzz phone** and vibrate on hits. The camera phone never vibrates, so it can't shake itself off the stand.
+- **New colours:** deep teal with warm amber instead of purple.
+
+Tracking tests: `node tests/track.test.js`
 
 ## What's new in version 2
 - **Less lag:** two channels from the phone to the TV (small binary pose packets that are never queued, plus a reliable channel for settings). The TV measures the phone's delay and tunes its motion prediction. The phone uses the accurate tracking model and drops to the fast one if it can't keep up. All libraries, fonts and models are stored with the site, and an offline cache makes reopening near-instant.

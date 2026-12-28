@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#140d26">
+<meta name="theme-color" content="#07141f">
 <title>Dodge the X · Phone</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="ui.css">
 <style>
 /* VOICE: game controller in your hand. IDEA: a toy remote + setup wizard for the TV game.
-   PICTURE: dancing cartoon previews of each player with their mask. COLOUR: night purple, hot pink, gold buttons, player colours.
+   PICTURE: dancing cartoon previews of each player with their mask. COLOUR: deep teal, warm amber, hot pink X, gold buttons, player colours.
    TYPE: Lilita One headings, Nunito text. LAYOUT: one column on a phone held upright; preview beside controls when sideways. */
-:root{--x:#ff4fb8;--gold:#ffc83d;--ink:#1d1630;--night:#140d26;--panel:rgba(30,20,56,.82)}
+:root{--x:#ff4fb8;--gold:#ffc83d;--ink:#0f2233;--night:#07141f;--panel:rgba(6,28,42,.78)}
 *{box-sizing:border-box;margin:0;min-width:0}
-html,body{min-height:100%;background:radial-gradient(130% 70% at 100% 0%,#7b2cff 0%,#2a1458 45%,var(--night) 80%) fixed;color:#fff;font:800 16px/1.4 Nunito,system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:radial-gradient(90% 40% at 100% 0%,rgba(255,168,61,.5),transparent 70%) fixed,linear-gradient(165deg,#118a92 0%,#0a4a63 38%,var(--night) 82%) fixed;color:#fff;font:800 16px/1.4 Nunito,system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -62,6 +62,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div id="lensWrap" hidden><div class="lbl">Lens: pick the one that shows the most of the room (0.5× is best for small rooms)</div><div class="seg" id="lensSeg"></div></div>
     <div class="prev"><video id="vid" playsinline muted></video><canvas id="ov"></canvas><div id="ph">Type the code shown on the TV and tap Connect.</div></div>
     <p class="tip">Turn the phone sideways and stand it on the TV stand, back camera facing the room. Stand 2–3 m back so it sees everyone from head to feet.</p>
+    <button class="btn ghost" id="buzzB" style="font-size:15px;min-height:46px">Second phone? Join as a buzz phone (no camera)</button>
   </div>
 
 <style>
@@ -72,7 +73,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .stepT{font-size:28px;line-height:1.05}
 .stepT{margin-bottom:6px}
 .stepS{font-size:14px;opacity:.85}
-#connCard.slim .codeRow,#connCard.slim .tip,#connCard.slim .lbl{display:none}
+#connCard.slim .codeRow,#connCard.slim .tip,#connCard.slim #buzzB,#connCard.slim .lbl{display:none}
 #connCard.slim .prev{aspect-ratio:auto;height:120px}
 .pane{display:none;gap:12px;animation:slide .35s cubic-bezier(.2,1.2,.4,1)}
 .pane.on{display:grid}
@@ -101,7 +102,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .cnt b{font-size:26px;min-width:4ch;text-align:center}
 .dress{display:grid;gap:10px}
 .dr{background:rgba(255,255,255,.07);border-radius:18px;padding:10px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
-.dr canvas{width:96px;height:120px;border-radius:12px;background:linear-gradient(#3a1a6e,#2a1458)}
+.dr canvas{width:96px;height:120px;border-radius:12px;background:linear-gradient(#0f4a5c,#0b3346)}
 .dr .nm{font-size:18px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
 .chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:14px;white-space:nowrap}
@@ -110,7 +111,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tg i{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
 .tg i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 .tg[aria-pressed=true] i{background:#21c46b}.tg[aria-pressed=true] i::after{transform:translateX(22px)}
-.nav{position:fixed;left:0;right:0;bottom:0;padding:12px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(20,13,38,.95) 35%);display:flex;gap:10px;justify-content:center}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:12px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(6,20,32,.95) 35%);display:flex;gap:10px;justify-content:center}
 .nav .btn{flex:1;max-width:300px}
 #playB{font-size:24px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.04)}}
@@ -122,7 +123,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lvl{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--gold) var(--p,0%),rgba(255,255,255,.15) 0);position:relative;font-size:24px}
 .lvl::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink)}
 .lvl span{position:relative}
-.daily{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(120deg,rgba(123,44,255,.45),rgba(255,79,184,.3))}
+.daily{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px;border-radius:16px;background:linear-gradient(120deg,rgba(17,138,146,.7),rgba(255,168,61,.35))}
 .daily b{font-size:19px;display:block}
 .daily .btn{min-height:48px}
 .achs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -131,6 +132,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ach.on{background:#fff;color:var(--ink)}
 .ach:not(.on){opacity:.65}
 .ach .ico{width:22px;height:22px}
+#pTabs button{font-size:14px;padding-left:4px;padding-right:4px}
 .recs{display:grid;gap:6px}
 .recs div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:15px}
 .recs b{font-family:"Lilita One";font-weight:400;font-size:20px}
@@ -138,7 +140,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .photos button{padding:0;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative}
 .photos button:first-child{grid-column:1/-1;aspect-ratio:1}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
-#pv{position:fixed;inset:0;z-index:20;background:rgba(10,6,22,.94);display:none;flex-direction:column;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));justify-content:center}
+#pv{position:fixed;inset:0;z-index:20;background:rgba(4,14,24,.94);display:none;flex-direction:column;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));justify-content:center}
 #pv.on{display:flex}
 #pv img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:14px;align-self:center}
 #pv p{text-align:center}
@@ -147,6 +149,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .opt .lk{display:flex;gap:6px;align-items:center;font-size:13px}
 .opt.locked i{filter:grayscale(1) brightness(.6)}
 </style>
+  <div class="card" id="buzzCard" hidden>
+    <div class="stepT big" id="bzT">Buzz phone</div>
+    <p class="tip">Keep this phone in your hand or pocket. It vibrates when your player is hit or makes a perfect dodge. The camera is off on this phone.</p>
+    <div class="lbl">Whose phone is this?</div><div class="seg" id="bzWho"></div>
+    <div class="sb" id="bzSb"></div>
+    <div class="rgrid"><button class="btn big" id="bzTest">Test buzz</button><button class="btn ghost big" id="bzPause">Pause game</button></div>
+    <button class="btn ghost big" id="bzX">Use this phone as the camera instead</button>
+  </div>
   <div class="card" id="photoCard" hidden>
     <div class="stepT big">Game photos</div><div class="tip">Sent from the TV. Tap one to share it on WhatsApp or save it.</div>
     <div class="photos" id="photos"></div>
@@ -162,6 +172,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="pane" data-p="0">
       <div><div class="stepT big">Who's playing?</div><div class="stepS">Pick how you want to play</div></div>
       <div class="grid2" id="groups"></div>
+      <div class="lbl">How to win</div><div class="grid2" id="rules"></div>
       <div id="pplWrap" class="ppl"></div>
     </div>
     <div class="pane" data-p="1">
@@ -180,7 +191,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       <div><div class="stepT big">Last touches</div><div class="stepS">How hard, how long, and what the TV shows</div></div>
       <div class="lbl">Difficulty</div><div class="seg" data-k="diff"><button data-v="chill">Chill</button><button data-v="normal">Normal</button><button data-v="chaos">Chaos</button></div>
       <div class="lbl">Game length</div><div class="seg" data-k="length"><button data-v="short">Short</button><button data-v="normal">Normal</button><button data-v="long">Long</button></div>
-      <div class="lbl">What the TV shows</div><div class="seg" data-k="view"><button data-v="cartoon">Cartoon players (fastest)</button><button data-v="camera">Live camera</button></div>
+      <div class="lbl">What the TV shows</div><div class="seg" data-k="view"><button data-v="cartoon">Game players</button><button data-v="camera">Live camera</button></div>
+      <div class="lbl">Graphics on the TV (Auto tests your TV and picks the best one it can run smoothly)</div><div class="seg" data-k="gfx"><button data-v="auto">Auto</button><button data-v="3d">3D</button><button data-v="classic">Classic</button></div>
       <div class="lbl">Body tracking on this phone</div><div class="seg" id="mdlSeg"><button data-v="auto">Auto</button><button data-v="full">Accurate</button><button data-v="lite">Fast</button></div>
       <button class="tg" data-t="power"><span>Power-ups (shield, slow-mo, ×2, freeze)</span><i></i></button>
       <button class="tg" data-t="music"><span>Background music</span><i></i></button>
@@ -236,13 +248,13 @@ const SKEL=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- setup state ---------- */
-const DEF={group:'duo',count:2,people:[0,1,2,3,4,5].map(i=>({name:'Player '+(i+1),mask:'none',team:i%2?'B':'A'})),mode:'dodge',theme:'show',diff:'normal',length:'normal',view:'cartoon',power:true,music:true,voice:true};
+const DEF={group:'duo',count:2,people:[0,1,2,3,4,5].map(i=>({name:'Player '+(i+1),mask:'none',team:i%2?'B':'A'})),mode:'dodge',theme:'show',diff:'normal',length:'normal',view:'cartoon',rule:'classic',gfx:'auto',power:true,music:true,voice:true};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const o=JSON.parse(localStorage.getItem('dodgeX.phone2')||'null');if(o&&typeof o==='object'){Object.assign(S,o);if(!Array.isArray(S.people)||S.people.length<6)S.people=DEF.people}}catch(e){}
 let cam='environment';try{cam=localStorage.getItem('dodgeX.cam')||'environment'}catch(e){}
 const save=()=>{try{localStorage.setItem('dodgeX.phone2',JSON.stringify(S))}catch(e){}};
 const push=()=>{save();send({t:'setup',S})};
-function normCount(){S.people.forEach(p=>{if(!isUnl('mask',p.mask))p.mask='none'});if(!isUnl('theme',S.theme))S.theme='show';if(S.group==='solo')S.count=1;else if(S.group==='duo')S.count=2;else if(S.group==='party')S.count=clamp(S.count||3,2,4);else{S.count=clamp(S.count||4,2,6);
+function normCount(){S.rule=DX.okRule(S.rule,S.group);S.people.forEach(p=>{if(!isUnl('mask',p.mask))p.mask='none'});if(!isUnl('theme',S.theme))S.theme='show';if(S.group==='solo')S.count=1;else if(S.group==='duo')S.count=2;else if(S.group==='party')S.count=clamp(S.count||3,2,4);else{S.count=clamp(S.count||4,2,6);
   const u=S.people.slice(0,S.count);for(const[a,b]of[['A','B'],['B','A']]){let m=u.filter(p=>p.team===a);while(m.length>3){m.pop().team=b;m=u.filter(p=>p.team===a)}}
   if(!u.some(p=>p.team==='A'))u[0].team='A';if(!u.some(p=>p.team==='B'))u[u.length-1].team='B'}}
 const colOf=i=>S.group==='teams'?DX.COLORS[S.people[i].team==='A'?0:1]:DX.COLORS[i%4];
@@ -259,8 +271,10 @@ $('#nextB').onclick=()=>{if(step<NS-1){go(step+1);return}
   if(!open()){setStat('Connect to the TV first');$('#connCard').scrollIntoView({behavior:'smooth'});return}
   push();send({t:'cmd',c:'start'});burst()};
 
-const GROUPS=[['solo','Solo','Just you'],['duo','2 players','Head to head'],['party','Party','2–4 players take turns'],['teams','Teams','Red vs Blue, up to 3 each']];
-function paintGroups(){$('#groups').innerHTML=GROUPS.map(([v,n,d])=>`<button class="opt" data-g="${v}" aria-pressed="${S.group===v}"><b class="big">${n}</b><small>${d}</small></button>`).join('');paintPeople()}
+const GROUPS=[['solo','Solo','Just you'],['duo','2 players','Head to head'],['party','Party','2–4 players'],['teams','Teams','Red vs Blue, up to 3 each']];
+function paintGroups(){$('#groups').innerHTML=GROUPS.map(([v,n,d])=>`<button class="opt" data-g="${v}" aria-pressed="${S.group===v}"><b class="big">${n}</b><small>${d}</small></button>`).join('');paintRules();paintPeople()}
+function paintRules(){$('#rules').innerHTML=DX.RULES.filter(r=>r.groups.includes(S.group)).map(r=>`<button class="opt" data-r="${r.id}" aria-pressed="${S.rule===r.id}"><b class="big">${r.name}</b><small>${r.id==='classic'&&S.group==='party'?'Take turns, highest score wins':r.desc}</small></button>`).join('')}
+$('#rules').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;S.rule=b.dataset.r;paintRules();push()};
 $('#groups').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;S.group=b.dataset.g;if(S.group==='party'&&S.count<2)S.count=3;if(S.group==='teams'&&S.count<2)S.count=4;normCount();paintGroups();push()};
 function paintPeople(){normCount();const n=S.count,adj=S.group==='party'||S.group==='teams';
   let h=adj?`<div class="cnt"><button data-c="-1" aria-label="Fewer players">−</button><b class="big">${n} players</b><button data-c="1" aria-label="More players">+</button></div>`:'';
@@ -286,7 +300,7 @@ function paintSeg(){$$('.seg[data-k]').forEach(g=>g.querySelectorAll('button').f
 $$('.seg[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;paintSeg();paintSum();push();syncVideo()}));
 $$('.tg').forEach(b=>b.addEventListener('click',()=>{S[b.dataset.t]=!S[b.dataset.t];paintSeg();paintSum();push()}));
 $('#camSeg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cam=b.dataset.v;try{localStorage.setItem('dodgeX.cam',cam)}catch(x){}paintSeg();if(stream){try{await startCam();restartCall()}catch(x){}}};
-function paintSum(){const m=DX.mode(S.mode),th=DX.theme(S.theme);$('#sum').innerHTML=`<div>Game: <b>${esc(m.name)}</b></div><div>Theme: <b>${esc(th.name)}</b></div><div>Players: <b>${S.people.slice(0,S.count).map(p=>esc(p.name)).join(', ')}</b></div>`}
+function paintSum(){const m=DX.mode(S.mode),th=DX.theme(S.theme);$('#sum').innerHTML=`<div>Game: <b>${esc(m.name)}</b></div><div>Theme: <b>${esc(th.name)}</b></div><div>How to win: <b>${esc(DX.rule(S.rule).name)}</b></div><div>Players: <b>${S.people.slice(0,S.count).map(p=>esc(p.name)).join(', ')}</b></div>`}
 function paintAll(){normCount();paintGroups();paintModes();paintThemes();paintSeg();if(step===3)paintDress();paintSum()}
 function burst(){const b=$('#nextB');b.animate([{transform:'scale(1)'},{transform:'scale(1.15) rotate(-3deg)'},{transform:'scale(1)'}],{duration:400})}
 
@@ -294,13 +308,14 @@ function burst(){const b=$('#nextB');b.animate([{transform:'scale(1)'},{transfor
    Two channels to the TV: 'dx-ctl' (reliable: settings, commands, progress, photos) and 'dx-fast'
    (unreliable: body positions as small binary packets + clock pings). A late packet is never re-sent,
    and when the link is busy a frame is skipped instead of queued, so the TV always gets the newest pose. */
+let pk=1;
 let peer=null,ctl=null,fast=null,call=null,stream=null,lm=null,want=false,seq=0;
 const code=$('#code');code.value=(location.hash.slice(1)||lsGet('dodgeX.code','')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);
 const tvId=()=>'dodgex-tv-'+code.value.trim().toUpperCase();
 const open=()=>!!(ctl&&ctl.open);
 const send=m=>{try{ctl&&ctl.open&&ctl.send(m)}catch(e){}};
 const setStat=(s,ok)=>{$('#stat').innerHTML=ok?DX.ICON.check+' '+esc(s):esc(s);$('#stat').classList.toggle('ok',!!ok)};
-function hello(){send({t:'hello',vw:vid.videoWidth||960,vh:vid.videoHeight||540,site:location.href.split('#')[0],v:2})}
+function hello(){send({t:'hello',vw:vid.videoWidth||960,vh:vid.videoHeight||540,site:location.href.split('#')[0],v:3})}
 function connect(){want=true;
   if(!peer||peer.destroyed){peer=new Peer({debug:0});peer.on('open',dial);
     peer.on('error',e=>{setStat(e.type==='peer-unavailable'?'TV not found: check the code':'Connection problem, retrying…');setTimeout(dial,2500)});
@@ -308,7 +323,7 @@ function connect(){want=true;
 function dropConns(){for(const k of [ctl,fast])try{k&&k.close()}catch(e){}ctl=fast=null}
 let dialT=0;
 function dial(){if(!want||!peer||!peer.open||open())return;clearTimeout(dialT);setStat('Connecting…');dropConns();
-  const c1=peer.connect(tvId(),{label:'dx-ctl',reliable:true,serialization:'json'}),c2=peer.connect(tvId(),{label:'dx-fast',reliable:false,serialization:'raw'});ctl=c1;fast=c2;
+  const c1=peer.connect(tvId(),{label:'dx-ctl',reliable:true,serialization:'json'}),c2=peer.connect(tvId(),{label:'dx-fast',reliable:false,serialization:'raw'});ctl=c1;fast=c2;pk=1;
   dialT=setTimeout(()=>{if(ctl===c1&&!c1.open){setStat('TV not answering, retrying…');dropConns();dial()}},9000);
   c1.on('open',()=>{if(ctl!==c1)return;clearTimeout(dialT);setStat('Connected',true);$('#connCard').classList.add('slim');lsSet('dodgeX.code',code.value.toUpperCase());hello();push();syncVideo()});
   c1.on('data',m=>{if(ctl===c1)onCtl(m)});
@@ -317,6 +332,8 @@ function dial(){if(!want||!peer||!peer.open||open())return;clearTimeout(dialT);s
   const lost=k=>()=>{if(k!==ctl&&k!==fast)return;setStat('Lost the TV, reconnecting…');$('#connCard').classList.remove('slim');endCall();dropConns();setTimeout(dial,1500)};
   c1.on('close',lost(c1));c2.on('close',lost(c2));c1.on('error',()=>{});c2.on('error',()=>{})}
 function onCtl(m){if(!m||typeof m!=='object')return;
+  if(m.t==='caps'){pk=+m.pk||1;return}
+  if(m.t==='np'){wantPoses(+m.n);return}
   if(m.t==='setup'&&m.S&&typeof m.S==='object'){for(const k of ['mode','theme'])if(typeof m.S[k]==='string')S[k]=m.S[k];if(['chill','normal','chaos'].includes(m.S.diff))S.diff=m.S.diff;if(['short','normal','long'].includes(m.S.length))S.length=m.S.length;
     save();paintModes();paintThemes();paintSeg();paintSum()}
   else if(m.t==='state')onState(m);
@@ -331,9 +348,9 @@ let tvSt='lobby';
 function onState(m){const was=tvSt;tvSt=String(m.st||'lobby');const inGame=!['lobby','end'].includes(tvSt);
   $('#remote').classList.toggle('on',inGame);$('#setup').classList.toggle('off',inGame);$('#nav').style.display=inGame?'none':'flex';$('#progCard').hidden=inGame||!PG;
   if(tvSt==='end'&&was!=='end'){step=NS-1;go(NS-1)}
-  $('#rstate').textContent={calib:'Get ready on the TV',play:'Game on!',paused:'Paused',mend:'Match over',lobby:'',end:''}[tvSt]||'Game on!';
+  $('#rstate').textContent={calib:'Get ready on the TV',replay:'Best moments',play:'Game on!',paused:'Paused',mend:'Match over',lobby:'',end:''}[tvSt]||'Game on!';
   $('#rinfo').textContent=(m.info?m.info+' · ':'')+DX.mode(m.mode).name;
-  $('#pauseB').textContent=tvSt==='paused'?'Resume':'Pause';$('#skipB').style.display=tvSt==='calib'?'':'none';
+  $('#pauseB').textContent=tvSt==='paused'?'Resume':'Pause';$('#skipB').style.display=tvSt==='calib'||tvSt==='replay'?'':'none';$('#skipB').textContent=tvSt==='replay'?'Skip replay':'Start now';
   $('#sb').innerHTML=(Array.isArray(m.sc)?m.sc:[]).map(r=>`<div style="background:${/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#555'}"><span>${esc(r.n)}</span><b>${+r.s||0}</b></div>`).join('')}
 $('#pauseB').onclick=()=>send({t:'cmd',c:'pause'});$('#skipB').onclick=()=>send({t:'cmd',c:'skip'});
 $('#menuB').onclick=()=>send({t:'cmd',c:'menu'});
@@ -345,7 +362,7 @@ function onProg(m){if(!Number.isFinite(+m.lvl))return;const before=plvl();PG={lv
     ach:Array.isArray(m.ach)?m.ach.filter(a=>typeof a==='string'):[],best:Array.isArray(m.best)?m.best.filter(r=>Array.isArray(r)&&typeof r[0]==='string').slice(0,30):[],
     daily:m.daily&&typeof m.daily==='object'?m.daily:null};
   lsSet('dodgeX.pg',JSON.stringify(PG));paintProg();if(plvl()!==before){normCount();paintThemes();if(step===3)paintDress()}}
-function paintProg(){if(!PG)return;const c=$('#progCard');c.hidden=['calib','play','paused','mend'].includes(tvSt);
+function paintProg(){if(!PG)return;const c=$('#progCard');c.hidden=['calib','play','paused','mend','replay'].includes(tvSt);
   $('#pLvl').style.setProperty('--p',Math.round(PG.cur/Math.max(1,PG.span)*100)+'%');$('#pLvl').innerHTML=`<span>${PG.lvl}</span>`;
   $('#pLvlT').textContent='Level '+PG.lvl;$('#pXp').textContent=`${PG.cur} / ${PG.span} XP to level ${PG.lvl+1} · ${PG.games} games played`;
   const d=PG.daily;if(d&&DX.MODES.some(x=>x.id===d.mode)){$('#dT').textContent=`${DX.mode(d.mode).name} · ${({chill:'Chill',normal:'Normal',chaos:'Chaos'})[d.diff]||''}`;
@@ -396,7 +413,7 @@ $('#lensSeg').onclick=async e=>{const b=e.target.closest('[data-l]');if(!b)retur
 /* body tracker: "Auto" starts with the accurate model on the GPU and drops to the fast one if this phone takes too long */
 let mdl=lsGet('dodgeX.model','auto'),usingKind='',vision=null,files=null,timing={n:0,sum:0},switching=false;
 async function getModel(kind){if(!vision){vision=await import(MP+'vision_bundle.mjs');files=await vision.FilesetResolver.forVisionTasks(MP+'wasm')}
-  const opt=d=>({baseOptions:{modelAssetPath:MODELS[kind],delegate:d},runningMode:'VIDEO',numPoses:2,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+  const opt=d=>({baseOptions:{modelAssetPath:MODELS[kind],delegate:d},runningMode:'VIDEO',numPoses:nPoses,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
   let m;try{m=await vision.PoseLandmarker.createFromOptions(files,opt('GPU'))}catch(e){m=await vision.PoseLandmarker.createFromOptions(files,opt('CPU'));if(kind==='full'&&mdl==='auto'){try{m.close()}catch(x){}kind='lite';m=await vision.PoseLandmarker.createFromOptions(files,opt('CPU'))}}
   usingKind=kind;timing={n:0,sum:0};return m}
 const wantKind=()=>mdl==='auto'?(lsGet('dodgeX.autoKind','full')==='lite'?'lite':'full'):mdl;
@@ -406,13 +423,48 @@ function detect(capT){if(!lm||switching||vid.readyState<2||vid.currentTime===las
   try{res=lm.detectForVideo(vid,t0)}catch(e){return}const took=performance.now()-t0;
   if(mdl==='auto'&&usingKind==='full'&&timing.n<120){timing.n++;timing.sum+=took;if(timing.n===120&&timing.sum/120>24){lsSet('dodgeX.autoKind','lite');switchModel('lite')}else if(timing.n===120)lsSet('dodgeX.autoKind','full')}
   const L=res.landmarks||[];
-  if(fast&&fast.open){const dc=fast.dataChannel;if(!dc||dc.bufferedAmount<16000){try{fast.send(DX.packPoses(++seq,capT||t0,L))}catch(e){}}}
+  /* capture time must be a real moment in the last half second, else use "now" */
+  const cap=capT>t0-500&&capT<=t0?capT:t0;look(L,t0);
+  if(fast&&fast.open){const dc=fast.dataChannel;if(!dc||dc.bufferedAmount<16000){try{fast.send(pk>=2?DX.packPoses2(++seq,cap,L,shirts):DX.packPoses(++seq,cap,L))}catch(e){}}}
   else if(open())send({t:'p',q:++seq,d:L.map(p=>{const a=[];for(const q of p)a.push(Math.round(q.x*1000),Math.round(q.y*1000),Math.round((q.visibility??1)*100));return a})});
   if($('#dim').classList.contains('on')||$('#connCard').classList.contains('off')||document.hidden)return;
   const w=ov.clientWidth,h=ov.clientHeight;if(!w)return;if(ov.width!==w||ov.height!==h){ov.width=w;ov.height=h}oc.clearRect(0,0,w,h);
   const vw=vid.videoWidth,vh=vid.videoHeight,sc=Math.max(w/vw,h/vh),ox=(w-vw*sc)/2,oy=(h-vh*sc)/2;
   L.forEach((p,i)=>{oc.strokeStyle=i?'#2b7bff':'#ff3b5c';oc.lineWidth=4;oc.lineCap='round';oc.beginPath();
     SKEL.forEach(([a,b])=>{if(p[a].visibility>.4&&p[b].visibility>.4){oc.moveTo(w-(ox+p[a].x*vw*sc),oy+p[a].y*vh*sc);oc.lineTo(w-(ox+p[b].x*vw*sc),oy+p[b].y*vh*sc)}});oc.stroke()})}
+/* shirt colour (keeps two players apart when they cross) and how bright the room is: read from a tiny copy of the picture, 5 times a second */
+const tiny=document.createElement('canvas');tiny.width=64;tiny.height=36;const tc=tiny.getContext('2d',{willReadFrequently:true});
+let shirts=[null,null],lookT=0,lightT=0,frames=0;
+function look(L,t){frames++;shirts=[null,null];if(t-lookT<200)return;lookT=t;let d;try{tc.drawImage(vid,0,0,64,36);d=tc.getImageData(0,0,64,36).data}catch(e){return}
+  L.slice(0,2).forEach((p,i)=>{if(![11,12,23,24].every(j=>(p[j].visibility??1)>.5))return;let r=0,g=0,b=0,n=0;
+    for(let u=.25;u<=.75;u+=.125)for(let v=.15;v<=.65;v+=.125){const x=(p[11].x*(1-u)+p[12].x*u)*(1-v)+(p[23].x*(1-u)+p[24].x*u)*v,y=(p[11].y*(1-u)+p[12].y*u)*(1-v)+(p[23].y*(1-u)+p[24].y*u)*v,X=Math.floor(x*64),Y=Math.floor(y*36);
+      if(X<0||Y<0||X>63||Y>35)continue;const k=(Y*64+X)*4;r+=d[k];g+=d[k+1];b+=d[k+2];n++}
+    if(n>6)shirts[i]=[r/n,g/n,b/n]});
+  if(t-lightT>1000){let s=0;for(let k=0;k<d.length;k+=16)s+=d[k]*.3+d[k+1]*.59+d[k+2]*.11;send({t:'cam',lum:Math.round(s/(d.length/16)),fps:Math.round(frames*1000/Math.max(1,t-lightT))});frames=0;lightT=t}}
+/* one player on screen: look for one body only, which is faster (the TV asks) */
+let nPoses=2,npBusy=false;
+async function wantPoses(n){n=n===1?1:2;if(n===nPoses||npBusy||!lm||switching)return;npBusy=true;try{await lm.setOptions({numPoses:n});nPoses=n}catch(e){}npBusy=false}
+
+/* ---------- vibration ----------
+   The phone that is the camera must never vibrate: it stands on a shelf and could walk off it.
+   So only a second phone that joined as a "buzz phone" (its camera never opens) can buzz. */
+let role='camera',bzPid=+lsGet('dodgeX.bzPid',0)||0;
+function buzz(pat){if(role!=='buzz'||stream)return false;try{return !!(navigator.vibrate&&navigator.vibrate(pat))}catch(e){return false}}
+let bz=null,bzPeer=null,bzWant=false,bzNames=[];
+function bzDial(){if(!bzWant||!bzPeer||!bzPeer.open||(bz&&bz.open))return;setStat('Connecting…');const c=bzPeer.connect(tvId(),{label:'dx-buzz',reliable:true,serialization:'json'});bz=c;
+  c.on('open',()=>{if(bz!==c)return;setStat('Connected',true);lsSet('dodgeX.code',code.value.toUpperCase())});c.on('data',m=>{if(bz===c)onBuzz(m)});c.on('close',()=>{if(bz===c){bz=null;setStat('Lost the TV, reconnecting…');setTimeout(bzDial,1500)}});c.on('error',()=>{})}
+function onBuzz(m){if(!m||typeof m!=='object')return;
+  if(m.t==='buzz'&&(m.p==null||+m.p===bzPid))buzz(m.k==='hit'?[140,50,90]:m.k==='perfect'?[40,40,40]:m.k==='win'?[90,60,90,60,200]:60);
+  else if(m.t==='setup'&&m.S&&Array.isArray(m.S.people)){bzNames=m.S.people.slice(0,clamp(+m.S.count||1,1,6)).map(p=>String(p.name||''));if(bzPid>=bzNames.length)bzPid=0;paintBuzz()}
+  else if(m.t==='state')$('#bzSb').innerHTML=(Array.isArray(m.sc)?m.sc:[]).map(r=>`<div style="background:${/^#[0-9a-f]{6}$/i.test(r.c)?r.c:'#555'}"><span>${esc(r.n)}</span><b>${+r.s||0}</b></div>`).join('')}
+function paintBuzz(){$('#bzWho').innerHTML=bzNames.map((n,i)=>`<button data-b="${i}" aria-pressed="${i===bzPid}">${esc(n)}</button>`).join('')||'<span class="tip">Waiting for the TV…</span>'}
+function setRole(r){role=r;const b=r==='buzz';$('#buzzCard').hidden=!b;$('#connCard').classList.toggle('off',b);$('#setup').classList.toggle('off',b);$('#nav').style.display=b?'none':'flex';if(b)$('#progCard').hidden=true;paintBuzz()}
+$('#buzzB').onclick=()=>{if(code.value.trim().length!==4){setStat('Enter the 4-letter code');code.focus();return}if(stream){stream.getTracks().forEach(k=>k.stop());stream=null}
+  setRole('buzz');buzz(30);bzWant=true;if(!bzPeer||bzPeer.destroyed){bzPeer=new Peer({debug:0});bzPeer.on('open',bzDial);bzPeer.on('error',e=>{setStat(e.type==='peer-unavailable'?'TV not found: check the code':'Connection problem, retrying…');setTimeout(()=>{bz=null;bzDial()},2500)});bzPeer.on('disconnected',()=>setTimeout(()=>{try{if(!bzPeer.destroyed)bzPeer.reconnect()}catch(e){}},2000))}else bzDial()};
+$('#bzWho').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;bzPid=+b.dataset.b;lsSet('dodgeX.bzPid',bzPid);paintBuzz();buzz(40)};
+$('#bzTest').onclick=()=>{if(!buzz([140,50,90]))setStat('This phone cannot vibrate')};
+$('#bzPause').onclick=()=>{try{bz&&bz.open&&bz.send({t:'cmd',c:'pause'})}catch(e){}};
+$('#bzX').onclick=()=>{bzWant=false;try{bz&&bz.close()}catch(e){}bz=null;setRole('camera');setStat('Tap Connect')};
 function runLoop(){if(running)return;running=true;
   if('requestVideoFrameCallback' in HTMLVideoElement.prototype){const f=(now,meta)=>{detect(meta&&(meta.captureTime||meta.presentationTime));vid.requestVideoFrameCallback(f)};vid.requestVideoFrameCallback(f)}
   else{const f=()=>{detect();requestAnimationFrame(f)};requestAnimationFrame(f)}}
@@ -436,7 +488,7 @@ paintAll();paintMdl();if(PG)paintProg();go(0);scrollTo(0,0);requestAnimationFram
 (async()=>{if(code.value.length!==4)return;let ok=false;try{ok=(await navigator.permissions.query({name:'camera'})).state==='granted'}catch(e){}
   if(ok){setStat('Reconnecting…');$('#connect').click()}else setStat('Tap Connect')})();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.DXP={state:()=>({step,S,tvSt,PG,mdl,usingKind,lens,photos:PH.length}),ctl:m=>onCtl(m)};
+window.DXP={buzz,role:()=>role,setRole,look,shirts:()=>shirts,state:()=>({step,S,tvSt,PG,mdl,usingKind,lens,photos:PH.length}),ctl:m=>onCtl(m)};
 }
 </script>
 </body>

@@ -34,9 +34,13 @@ video.mir{transform:scaleX(-1)}
 #mid{display:flex;flex-direction:column;align-items:center;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 #mid b{font-size:22px}#mid span{font-size:13px;opacity:.9}
 #quit{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);font-size:20px;display:none}
-#count{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:min(30vh,30vw);color:#fff;-webkit-text-stroke:min(1.4vh,10px) #2b7bff;paint-order:stroke fill;pointer-events:none;text-shadow:0 8px 0 rgba(0,0,0,.25)}
-#count.pop{animation:cpop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes cpop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}100%{transform:translate(-50%,-50%) scale(1)}}
+/* countdown: small timer badge near the top so the incoming obstacle stays visible */
+#count{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 64px);width:min(12vh,72px);height:min(12vh,72px);transform:translateX(-50%);border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  font-size:min(7vh,40px);line-height:1;color:#fff;--p:1;
+  background:radial-gradient(closest-side,rgba(14,18,40,.9) 82%,transparent 84%),conic-gradient(var(--gold,#ffc83d) calc(var(--p)*360deg),rgba(255,255,255,.18) 0);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#count:empty{display:none}
+#count.pop{animation:cpop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes cpop{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%) scale(1)}}
 #hint{position:absolute;left:50%;top:72%;transform:translateX(-50%);font-size:min(8vh,8vw);color:var(--gold);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;pointer-events:none;white-space:nowrap}
 </style>
 <div id="stage">
@@ -325,6 +329,7 @@ function update(t){
     if(s&&s.got<0)active().forEach(i=>{if(!present(i,t)||s.got>=0)return;const p=P[i].pts;
       if([15,16,19,20].some(j=>p[j].v>.4&&Math.hypot((p[j].x-s.x)*W/H,p[j].y-s.y)<s.r*1.3)){s.got=i;s.gotT=t;P[i].score+=15;sfx.star();bump(i);txt(s.x,s.y-.05,'+15 ★','#ffc83d',46);burst(s.x,s.y,'#ffc83d',22);updHud()}});
     const rem=R.strike-t,num=Math.max(1,Math.ceil(rem/R.warn*3));
+    cnt.style.setProperty('--p',Math.max(0,Math.min(1,rem/R.warn)).toFixed(3));
     if(num!==lastNum&&rem>0){lastNum=num;cnt.textContent=num;cnt.classList.remove('pop');void cnt.offsetWidth;cnt.classList.add('pop');sfx.tick()}
     if(rem<=0)strike(t);
   }

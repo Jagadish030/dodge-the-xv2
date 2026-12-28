@@ -25,11 +25,11 @@ New-Item -ItemType Directory -Force "$build\assets\web", "$build\obj", "$build\d
 
 # 1. game files for the TV (the phone half and the 25 MB body-tracking files are not needed on the TV)
 $web = "$root\web"
-$files = @('tv.html', 'shared.js', 'ui.css', 'manifest.webmanifest')
+$files = @('tv.html', 'shared.js', 'track.js', 'scene3d.js', 'ui.css', 'manifest.webmanifest')
 foreach ($f in $files) { Copy-Item "$web\$f" "$build\assets\web\$f" }
 foreach ($d in @('fonts', 'icons')) { Copy-Item -Recurse "$web\$d" "$build\assets\web\$d" }
 New-Item -ItemType Directory -Force "$build\assets\web\vendor" | Out-Null
-Copy-Item "$web\vendor\peerjs.min.js", "$web\vendor\qrcode.min.js" "$build\assets\web\vendor\"
+Copy-Item "$web\vendor\peerjs.min.js", "$web\vendor\qrcode.min.js", "$web\vendor\three.module.min.js", "$web\vendor\three.LICENSE.txt" "$build\assets\web\vendor\"
 $list = @($Site | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() -replace '["\\]', '' } | Where-Object { $_ })
 $arr = ($list | ForEach-Object { '"' + $_ + '"' }) -join ','
 $first = if ($list.Count) { $list[0] } else { '' }

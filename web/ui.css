@@ -1,10 +1,10 @@
 /* Dodge the X design tokens, shared by the start page, TV and phone.
-   Night purple stage, hot-pink X, gold for every "do this" action, player colours red/blue/green/orange.
+   Midnight teal stage, hot-pink X, gold for every "do this" action, player colours red/blue/green/orange.
    Lilita One for shouts and numbers, Nunito for everything else. */
 :root{
-  --x:#ff4fb8;--gold:#ffc83d;--gold-deep:#b8820a;--ink:#1d1630;--night:#140d26;--plum:#2a1458;--violet:#7b2cff;
+  --x:#ff4fb8;--gold:#ffc83d;--gold-deep:#b8820a;--ink:#0f2233;--night:#07141f;--plum:#0b3346;--violet:#0b8794;
   --ok:#21c46b;--bad:#ff3b5c;--ice:#9fe7ff;
-  --panel:rgba(20,13,38,.78);--panel-2:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);
+  --panel:rgba(6,20,32,.78);--panel-2:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);
   --r-s:12px;--r-m:16px;--r-l:22px;
   --ease-pop:cubic-bezier(.2,1.5,.4,1);--ease-out:cubic-bezier(.2,.8,.2,1);
 }
